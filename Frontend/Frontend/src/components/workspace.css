@@ -1,0 +1,111 @@
+/* src/components/workspace.css */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+/* ==========================================
+   🌐 GLOBAL FORM LAYOUT (Classy & Uniform)
+   ========================================== */
+.workspace-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: fadeIn 0.4s ease-out;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #334155;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #be123c; /* Classy deep rose */
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-input, .form-textarea {
+  padding: 13px 15px;
+  border-radius: 8px;
+  border: 1.5px solid #ffe4e6; /* Soft light pink border */
+  background: #fffbfa; /* Soft blush warm white background */
+  font-size: 15px;
+  transition: all 0.2s ease;
+  outline: none;
+  font-family: inherit;
+  color: #0f172a;
+}
+
+.form-input:focus, .form-textarea:focus {
+  background-color: #ffffff;
+  border-color: #fb7185; /* Soft pink highlight border on focus */
+  box-shadow: 0 0 0 4px rgba(251, 113, 133, 0.15); /* Soft pink focus ring */
+}
+
+/* Specific styling for the join code input */
+.join-code-input {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* ==========================================
+   🎛️ BUTTONS & CONTROLS (Unified Blush-Crimson Theme)
+   ========================================== */
+.modal-actions, .form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%); /* Crimson gradient */
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 16px;
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+  transition: all 0.2s ease;
+  margin-top: 10px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(225, 29, 72, 0.4);
+}
+
+/* 🔥 NEW: Clean & Aesthetic Clear/Reset Button */
+.btn-clear {
+  background-color: transparent;
+  color: #64748b; /* Classy slate for neutral look */
+  border: 1px solid #e2e8f0; /* Subtle light neutral border */
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-clear:hover {
+  background-color: #f8fafc; /* Neutral hover surface */
+  border-color: #fda4af; /* Rose accent on hover */
+  color: #e11d48; /* Crimson text accent on hover */
+  transform: translateY(-2px); /* Classy hover translation */
+}

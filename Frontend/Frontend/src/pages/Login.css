@@ -1,0 +1,109 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background:
+    radial-gradient(circle at top left, #ffd6e3 0%, transparent 30%),
+    radial-gradient(circle at bottom right, #ffc2d4 0%, transparent 30%),
+    linear-gradient(135deg, #fff5f7, #ffe9f0);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 42px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 192, 203, 0.3);
+  box-shadow:
+    0 10px 35px rgba(255, 105, 135, 0.15),
+    0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.login-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: #a11d4f;
+  letter-spacing: -0.5px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #7a294c;
+}
+
+.login-input {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #f5bfd0;
+  background: #fffafb;
+  font-size: 15px;
+  color: #4b1f33;
+  transition: all 0.25s ease;
+  outline: none;
+}
+
+.login-input:focus {
+  border-color: #ec5f8f;
+  box-shadow: 0 0 0 4px rgba(236, 95, 143, 0.12);
+  background-color: white;
+}
+
+.login-input::placeholder {
+  color: #c08aa0;
+}
+
+.login-button {
+  margin-top: 10px;
+  padding: 14px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #e8437a, #ff6fa1);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(232, 67, 122, 0.25);
+}
+
+.login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(232, 67, 122, 0.32);
+}
+
+.toggle-text {
+  margin-top: 26px;
+  text-align: center;
+  color: #7b5565;
+  font-size: 14px;
+}
+
+.toggle-link {
+  color: #d6336c;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.toggle-link:hover {
+  color: #a61e4d;
+}

@@ -1,0 +1,418 @@
+/* src/pages/Dashboard.css */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* ==========================================
+   🎨 CSS VARIABLES — Single source of truth
+   ========================================== */
+:root {
+  --rose-900: #881337;
+  --rose-800: #9f1239;
+  --rose-700: #be123c;
+  --rose-600: #e11d48;
+  --rose-400: #fb7185;
+  --rose-300: #fda4af;
+  --rose-200: #fecdd3;
+  --rose-100: #ffe4e6;
+  --rose-50:  #fff1f2;
+
+  --slate-900: #0f172a;
+  --slate-700: #334155;
+  --slate-500: #64748b;
+  --slate-400: #94a3b8;
+  --slate-300: #cbd5e1;
+  --slate-200: #e2e8f0;
+  --slate-100: #f1f5f9;
+  --slate-50:  #f8fafc;
+
+  --white: #ffffff;
+  --bg: #fffbfa;
+
+  /* Uniform button sizing */
+  --btn-height: 44px;
+  --btn-padding-x: 28px;
+  --btn-min-width: 140px;
+  --btn-radius: 10px;
+  --btn-font-size: 14px;
+  --btn-font-weight: 700;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-card-hover: 0 10px 24px rgba(225, 29, 72, 0.1);
+  --shadow-btn: 0 4px 14px rgba(225, 29, 72, 0.28);
+  --shadow-btn-hover: 0 8px 20px rgba(225, 29, 72, 0.42);
+  --shadow-modal: 0 25px 50px -12px rgba(0, 0, 0, 0.22);
+
+  --transition: 0.2s ease;
+}
+
+/* ==========================================
+   🌐 GLOBAL LAYOUT
+   ========================================== */
+.dashboard-container {
+  padding: 32px 40px;
+  height: 100vh;
+  background-color: var(--bg);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  display: flex;
+  flex-direction: column;
+  color: var(--slate-700);
+  box-sizing: border-box;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--rose-100);
+}
+
+.dashboard-header h1 {
+  color: var(--rose-700);
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.5px;
+}
+
+/* Back button — inherits uniform ghost style */
+.dashboard-header div > button {
+  background: none;
+  border: none;
+  color: var(--rose-300);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+  transition: color var(--transition);
+  letter-spacing: 0.2px;
+}
+
+.dashboard-header div > button:hover {
+  color: var(--rose-600);
+}
+
+/* ==========================================
+   🎛️ UNIFIED BUTTON SYSTEM
+   All buttons share the same height, padding,
+   border-radius, and font treatment.
+   ========================================== */
+
+/* — Primary: filled rose — */
+.add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  height: var(--btn-height) !important;
+  padding: 0 var(--btn-padding-x) !important;
+  min-width: var(--btn-min-width) !important;
+  border-radius: var(--btn-radius) !important;
+  border: none !important;
+
+  background-color: var(--rose-600) !important;
+  color: var(--white) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: var(--btn-font-size) !important;
+  font-weight: var(--btn-font-weight) !important;
+  letter-spacing: 0.4px;
+  box-shadow: var(--shadow-btn) !important;
+  cursor: pointer;
+  transition: background-color var(--transition),
+              transform var(--transition),
+              box-shadow var(--transition);
+}
+
+.add-btn:hover {
+  background-color: var(--rose-700) !important;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-btn-hover) !important;
+}
+
+.add-btn:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-btn) !important;
+}
+
+/* — Secondary / Cancel: outlined — */
+.btn-cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: var(--btn-height);
+  padding: 0 var(--btn-padding-x);
+  min-width: var(--btn-min-width);
+  border-radius: var(--btn-radius);
+  border: 1.5px solid var(--slate-300);
+
+  background-color: transparent;
+  color: var(--slate-500);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: var(--btn-font-size);
+  font-weight: var(--btn-font-weight);
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: background-color var(--transition),
+              border-color var(--transition),
+              color var(--transition);
+}
+
+.btn-cancel:hover {
+  background-color: var(--slate-50);
+  border-color: var(--slate-400);
+  color: var(--slate-900);
+}
+
+/* — Move button: soft rose tint — */
+.move-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 36px;
+  padding: 0 16px;
+  min-width: 90px;
+  border-radius: var(--radius-sm);
+  border: none;
+
+  background-color: var(--rose-50);
+  color: var(--rose-600);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.move-btn:hover {
+  background-color: var(--rose-100);
+  color: var(--rose-700);
+}
+
+/* — Delete button: ghost → danger on hover — */
+.delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 36px;
+  padding: 0 16px;
+  min-width: 80px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+
+  background-color: transparent;
+  color: var(--slate-400);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition),
+              border-color var(--transition),
+              color var(--transition);
+}
+
+.delete-btn:hover {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+  color: #ef4444;
+}
+
+/* ==========================================
+   📋 KANBAN BOARD & COLUMNS
+   ========================================== */
+.kanban-board {
+  display: flex;
+  gap: 20px;
+  flex-grow: 1;
+  overflow-x: auto;
+  padding-bottom: 20px;
+  /* Smooth horizontal scroll */
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.kanban-column {
+  scroll-snap-align: start;
+  background-color: rgba(255, 228, 230, 0.25);
+  border: 1px solid var(--rose-100);
+  border-radius: var(--radius-lg);
+  min-width: 300px;
+  max-width: 340px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.column-title {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--rose-600);
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  margin: 0 0 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.column-title::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--rose-400);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   📝 TASK CARDS
+   ========================================== */
+.task-card {
+  background-color: var(--white);
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  border-left: 4px solid var(--rose-400);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.task-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.task-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--slate-900);
+  margin: 0;
+  line-height: 1.4;
+  letter-spacing: -0.2px;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid var(--slate-100);
+  padding-top: 14px;
+  margin-top: auto;
+}
+
+/* ==========================================
+   🖼️ MODAL OVERLAY & FORM
+   ========================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.38);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: var(--white);
+  padding: 40px;
+  border-radius: var(--radius-xl);
+  width: 100%;
+  max-width: 460px;
+  box-shadow: var(--shadow-modal);
+  border-top: 6px solid var(--rose-600);
+  animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)   scale(1);    }
+}
+
+.modal-title {
+  margin: 0 0 24px 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--rose-700);
+  letter-spacing: -0.3px;
+}
+
+/* ==========================================
+   📄 FORM ELEMENTS
+   ========================================== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--slate-500);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.form-input,
+.form-textarea {
+  padding: 11px 14px;
+  border: 1.5px solid var(--slate-200);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  color: var(--slate-900);
+  background-color: var(--slate-50);
+  transition: border-color var(--transition),
+              background-color var(--transition),
+              box-shadow var(--transition);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  background-color: var(--white);
+  border-color: var(--rose-400);
+  box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.18);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 96px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   🔘 MODAL ACTIONS — uniform row
+   ========================================== */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--slate-100);
+}
+
